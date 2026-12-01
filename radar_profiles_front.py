@@ -13,6 +13,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from radar_profiles_back import iter_valid_blocks
 
 
+
 def run_continuous_viewer():
 
     # ==================================================
@@ -148,7 +149,7 @@ def run_continuous_viewer():
     # DATE SELECTOR
     # ==================================================
 
-    date_label = ctk.CTkLabel(
+    '''date_label = ctk.CTkLabel(
         controls_frame,
         text="Acquisition date",
         font=("Arial", 13, "bold"),
@@ -191,13 +192,13 @@ def run_continuous_viewer():
         column=0,
         padx=15,
         pady=5
-    )
+    )'''
 
     # ==================================================
     # TIME SELECTOR
     # ==================================================
 
-    time_label = ctk.CTkLabel(
+    '''time_label = ctk.CTkLabel(
         controls_frame,
         text="Acquisition time (UTC)",
         font=("Arial", 13, "bold"),
@@ -321,7 +322,7 @@ def run_continuous_viewer():
     ).grid(
         row=1,
         column=2
-    )
+    )'''
 
     # ==================================================
     # DIRECTORY SELECTOR
@@ -432,7 +433,7 @@ def run_continuous_viewer():
     # NUMBER OF FILES
     # ==================================================
 
-    files_label = ctk.CTkLabel(
+    '''files_label = ctk.CTkLabel(
         controls_frame,
         text="File number",
         font=("Arial", 13, "bold"),
@@ -464,6 +465,68 @@ def run_continuous_viewer():
         column=0,
         padx=15,
         pady=5
+    )'''
+
+    # ==================================================
+    # NUMBER OF FILES
+    # ==================================================
+
+    def on_nfiles_changed():
+        nfiles = int(nfiles_entry.get())
+
+        # Actualizar automáticamente los datos
+        load_data()
+
+    files_label = ctk.CTkLabel(
+        controls_frame,
+        text="File number",
+        font=("Arial", 13, "bold"),
+        text_color=TEXT
+    )
+
+    files_label.grid(
+        row=10,
+        column=0,
+        padx=15,
+        pady=(10, 5),
+        sticky="w"
+    )
+
+    files_frame = ctk.CTkFrame(
+        controls_frame,
+        fg_color="transparent"
+    )
+
+    files_frame.grid(
+        row=11,
+        column=0,
+        padx=10,
+        pady=5
+    )
+
+    nfiles_entry = tk.Spinbox(
+        files_frame,
+        from_=1,
+        to=1000,
+        increment=1,
+        width=8,
+        wrap=False,
+        justify="center",
+        font=("Arial", 12),
+        bg="#263449",
+        fg="white",
+        buttonbackground="#34495E",
+        insertbackground="white",
+        command=on_nfiles_changed
+    )
+
+    nfiles_entry.delete(0, "end")
+    nfiles_entry.insert(0, "1")
+
+    nfiles_entry.grid(
+        row=0,
+        column=0,
+        padx=5
     )
 
     # ==================================================
@@ -1043,17 +1106,19 @@ def run_continuous_viewer():
 
             # DATE
 
-            selected_date = calendar.selection_get()
+            #selected_date = calendar.selection_get()
 
-            variable_fecha = selected_date.strftime(
+            '''variable_fecha = selected_date.strftime(
                 "%d/%m/%Y"
-            )
+            )'''
+
+            variable_fecha = "01/01/2000"
 
             # TIME
 
-            hour = int(hour_spin.get())
-            minute = int(minute_spin.get())
-            second = int(second_spin.get())
+            hour = 0#int(hour_spin.get())
+            minute = 0#int(minute_spin.get())
+            second = 0#int(second_spin.get())
 
             if not (0 <= hour <= 23):
                 raise ValueError("Invalid hour.")
