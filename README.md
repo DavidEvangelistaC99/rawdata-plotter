@@ -1,7 +1,7 @@
 # Raw Data Plotter
 
 <p align="center">
-  <img src="images/image.jpeg" width="900">
+  <img src="images/experiment.jpeg" width="900">
 </p>
 
 <p align="center">
