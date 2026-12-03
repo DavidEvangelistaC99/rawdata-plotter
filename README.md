@@ -1,5 +1,13 @@
 # Raw Data Plotter
 
+<p align="center">
+  <img src="images/image.jpeg" width="900">
+</p>
+
+<p align="center">
+  <em>All ISR experiment results at JRO.</em>
+</p>
+
 ## Overview
 
 This repository provides a tool for generating and visualizing raw data profiles acquired during different experiments at the Jicamarca Radio Observatory (JRO). The data are stored in `.r` files, a custom binary format that contains both metadata and experimental data collected by Jicamarca's radar systems. 
